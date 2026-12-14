@@ -1,0 +1,361 @@
+/* ==UserStyle==
+@name           YouTube - Gruvbox Material Medium (Green Accent)
+@namespace      github.com/ngkbthg/youtube-gruvbox-material-css
+@version        1.0.0
+@description    Gruvbox Material Dark Medium theme for YouTube with green accent (#a9b665). Requires YouTube Dark Theme enabled.
+@author         ngkbthg
+@updateURL      https://raw.githubusercontent.com/ngkbthg/youtube-gruvbox-material-css/main/youtube-gruvbox-material.user.css
+@license        MIT
+==/UserStyle== */
+
+@-moz-document url-prefix("https://www.youtube.com/"), url-prefix("https://m.youtube.com/") {
+  :root,
+  html,
+  html[dark],
+  [dark] {
+    /* Gruvbox Material Dark Medium Palette */
+    --gm-bg-dim: #1b1b1b;
+    --gm-bg0: #282828;
+    --gm-bg1: #32302f;
+    --gm-bg2: #3c3836;
+    --gm-bg3: #45403d;
+    --gm-bg4: #504945;
+    --gm-bg5: #5a524c;
+
+    --gm-fg0: #d4be98;
+    --gm-fg1: #ddc7a1;
+    --gm-grey0: #7c6f64;
+    --gm-grey1: #928374;
+    --gm-grey2: #a89984;
+
+    --gm-green: #a9b665;
+    --gm-green-hover: #b8c474;
+    --gm-green-dim: #34381b;
+    --gm-green-dim-hover: #404522;
+    --gm-red: #ea6962;
+    --gm-yellow: #d8a657;
+    --gm-aqua: #89b482;
+
+    /* Core YouTube Surfaces */
+    --yt-spec-base-background: var(--gm-bg0) !important;
+    --yt-spec-raised-background: var(--gm-bg1) !important;
+    --yt-spec-menu-background: var(--gm-bg1) !important;
+    --yt-spec-inverted-background: var(--gm-fg0) !important;
+    --yt-spec-snackbar-background: var(--gm-bg2) !important;
+    --yt-spec-general-background-a: var(--gm-bg0) !important;
+    --yt-spec-general-background-b: var(--gm-bg-dim) !important;
+    --yt-spec-general-background-c: var(--gm-bg-dim) !important;
+    --yt-spec-brand-background-solid: var(--gm-bg1) !important;
+    --yt-spec-brand-background-primary: rgba(40, 40, 40, 0.96) !important;
+    --yt-spec-brand-background-secondary: rgba(50, 48, 47, 0.96) !important;
+    --yt-spec-themed-overlay-background: rgba(27, 27, 27, 0.85) !important;
+
+    /* Layers, Borders & Hover States */
+    --yt-spec-additive-background: rgba(212, 190, 152, 0.1) !important;
+    --yt-spec-10-percent-layer: rgba(212, 190, 152, 0.12) !important;
+    --yt-spec-outline: rgba(212, 190, 152, 0.2) !important;
+    --yt-spec-outline-hover: var(--gm-bg3) !important;
+    --yt-spec-badge-chip-background: var(--gm-bg2) !important;
+    --yt-spec-button-chip-background-hover: var(--gm-bg3) !important;
+    --yt-spec-mono-tonal-hover: var(--gm-bg3) !important;
+    --yt-spec-mono-filled-hover: var(--gm-fg1) !important;
+    --yt-spec-touch-response: var(--gm-fg0) !important;
+    --yt-spec-touch-response-inverse: var(--gm-bg0) !important;
+
+    /* Text & Icons */
+    --yt-spec-text-primary: var(--gm-fg0) !important;
+    --yt-spec-text-primary-inverse: var(--gm-bg0) !important;
+    --yt-spec-text-secondary: var(--gm-grey2) !important;
+    --yt-spec-text-disabled: var(--gm-grey0) !important;
+    --yt-spec-wordmark-text: var(--gm-fg0) !important;
+    --yt-spec-icon-active-other: var(--gm-fg0) !important;
+    --yt-spec-icon-inactive: var(--gm-grey1) !important;
+    --yt-spec-icon-disabled: var(--gm-grey0) !important;
+    --yt-spec-verified-badge-background: var(--gm-grey2) !important;
+
+    /* Green Accent Mapping */
+    --yt-spec-call-to-action: var(--gm-green) !important;
+    --yt-spec-call-to-action-inverse: var(--gm-bg0) !important;
+    --yt-spec-call-to-action-hover: var(--gm-green-hover) !important;
+    --yt-spec-suggested-action: var(--gm-green-dim) !important;
+    --yt-spec-suggested-action-hover: var(--gm-green-dim-hover) !important;
+    --yt-spec-commerce-tonal-hover: var(--gm-green-dim-hover) !important;
+    --yt-spec-brand-icon-active: var(--gm-green) !important;
+    --yt-spec-brand-icon-inactive: var(--gm-grey1) !important;
+    --yt-spec-brand-button-background: var(--gm-green) !important;
+    --yt-spec-brand-link-text: var(--gm-green) !important;
+    --yt-spec-themed-blue: var(--gm-green) !important;
+    --yt-spec-themed-green: var(--gm-green) !important;
+    --yt-spec-error-indicator: var(--gm-red) !important;
+
+    /* Overlays (kept high-contrast over thumbnails/video) */
+    --yt-spec-static-brand-white: var(--gm-fg1) !important;
+    --yt-spec-static-brand-black: var(--gm-bg-dim) !important;
+    --yt-spec-static-brand-red: var(--gm-red) !important;
+    --yt-spec-static-overlay-text-primary: var(--gm-fg1) !important;
+    --yt-spec-static-overlay-text-secondary: rgba(221, 199, 161, 0.78) !important;
+    --yt-spec-static-overlay-background-solid: var(--gm-bg-dim) !important;
+    --yt-spec-static-overlay-background-heavy: rgba(27, 27, 27, 0.88) !important;
+    --yt-spec-static-overlay-background-medium: rgba(27, 27, 27, 0.68) !important;
+    --yt-spec-static-overlay-background-light: rgba(27, 27, 27, 0.38) !important;
+    --yt-spec-static-overlay-button-primary: var(--gm-fg0) !important;
+    --yt-spec-static-overlay-button-secondary: rgba(221, 199, 161, 0.14) !important;
+
+    /* Legacy / Searchbox Vars */
+    --ytd-searchbox-background: var(--gm-bg-dim) !important;
+    --ytd-searchbox-text-color: var(--gm-fg0) !important;
+    --ytd-searchbox-legacy-border-color: var(--gm-bg3) !important;
+    --ytd-searchbox-legacy-button-color: var(--gm-bg2) !important;
+    --ytd-searchbox-legacy-button-border-color: var(--gm-bg3) !important;
+    --ytd-searchbox-legacy-button-focus-color: var(--gm-bg3) !important;
+    --ytd-searchbox-legacy-button-hover-color: var(--gm-bg3) !important;
+    --ytd-searchbox-legacy-button-icon-color: var(--gm-fg0) !important;
+
+    /* Live Chat Vars */
+    --yt-live-chat-background-color: var(--gm-bg0) !important;
+    --yt-live-chat-header-background-color: var(--gm-bg1) !important;
+    --yt-live-chat-action-panel-background-color: var(--gm-bg1) !important;
+    --yt-live-chat-primary-text-color: var(--gm-fg0) !important;
+    --yt-live-chat-secondary-text-color: var(--gm-grey2) !important;
+    --yt-live-chat-tertiary-text-color: var(--gm-grey1) !important;
+    --yt-live-chat-author-chip-owner-background-color: var(--gm-green) !important;
+    --yt-live-chat-author-chip-owner-text-color: var(--gm-bg0) !important;
+    --yt-live-chat-moderator-color: var(--gm-aqua) !important;
+    --yt-live-chat-sponsor-color: var(--gm-green) !important;
+
+    color-scheme: dark !important;
+    scrollbar-color: var(--gm-bg4) var(--gm-bg0);
+  }
+
+  /* Base Document & Selection */
+  html,
+  body,
+  ytd-app,
+  ytd-watch-flexy {
+    background-color: var(--gm-bg0) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  ::selection {
+    background: rgba(169, 182, 101, 0.35) !important;
+    color: var(--gm-fg1) !important;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--gm-bg0);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gm-bg4);
+    border-radius: 5px;
+    border: 2px solid var(--gm-bg0);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gm-grey0);
+  }
+
+  /* Masthead & Frosted Glass Header */
+  #masthead-container,
+  ytd-masthead,
+  #background.ytd-masthead {
+    background-color: rgba(40, 40, 40, 0.94) !important;
+  }
+
+  #frosted-glass.ytd-app {
+    background: rgba(40, 40, 40, 0.88) !important;
+    backdrop-filter: blur(16px) !important;
+  }
+
+  /* YouTube Logo Accent */
+  #logo yt-icon svg path[fill="#FF0000"],
+  #logo yt-icon svg path[fill="#f00"],
+  #logo yt-icon svg path[fill="#FF0033"],
+  ytd-topbar-logo-renderer svg path[fill="#FF0000"],
+  ytd-topbar-logo-renderer svg path[fill="#FF0033"] {
+    fill: var(--gm-green) !important;
+  }
+
+  #logo yt-icon svg path[fill="#FFFFFF"],
+  #logo yt-icon svg path[fill="#fff"],
+  ytd-topbar-logo-renderer svg path[fill="#FFFFFF"] {
+    fill: var(--gm-bg0) !important;
+  }
+
+  /* Modern Search Box (2024+ ytSearchboxComponent) */
+  .ytSearchboxComponentInputBox,
+  .ytSearchboxComponentInputBoxDark {
+    background-color: var(--gm-bg-dim) !important;
+    border-color: var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+    box-shadow: none !important;
+  }
+
+  .ytSearchboxComponentInputBoxHasFocus,
+  .ytSearchboxComponentInputBox:focus-within {
+    border-color: var(--gm-green) !important;
+  }
+
+  .ytSearchboxComponentInput {
+    color: var(--gm-fg0) !important;
+  }
+
+  .ytSearchboxComponentInput::placeholder {
+    color: var(--gm-grey1) !important;
+  }
+
+  .ytSearchboxComponentSearchButton,
+  .ytSearchboxComponentSearchButtonDark {
+    background-color: var(--gm-bg2) !important;
+    border-color: var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  .ytSearchboxComponentSearchButton:hover,
+  .ytSearchboxComponentSearchButtonDark:hover {
+    background-color: var(--gm-bg3) !important;
+  }
+
+  .ytSearchboxComponentSuggestionsContainer,
+  .ytSearchboxComponentSuggestionsContainerDark,
+  .sbdd_b,
+  .sbsb_a {
+    background-color: var(--gm-bg1) !important;
+    border-color: var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  .ytSuggestionComponentSuggestionHover,
+  .ytSuggestionComponentSuggestion:hover,
+  .sbsb_d {
+    background-color: var(--gm-bg2) !important;
+  }
+
+  /* Sidebar / Guide */
+  #guide-content.ytd-app,
+  ytd-mini-guide-renderer,
+  ytd-mini-guide-entry-renderer {
+    background-color: var(--gm-bg0) !important;
+  }
+
+  ytd-guide-entry-renderer[active] {
+    background-color: var(--gm-bg2) !important;
+  }
+
+  ytd-guide-entry-renderer[active] yt-icon,
+  ytd-mini-guide-entry-renderer[aria-selected="true"] yt-icon {
+    color: var(--gm-green) !important;
+  }
+
+  /* Filter Chips */
+  yt-chip-cloud-chip-renderer[chip-style="STYLE_DEFAULT"] #chip-container,
+  .ytChipShapeChip {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  yt-chip-cloud-chip-renderer[chip-style="STYLE_DEFAULT"]:hover #chip-container,
+  .ytChipShapeChip:hover {
+    background-color: var(--gm-bg3) !important;
+  }
+
+  yt-chip-cloud-chip-renderer[selected] #chip-container,
+  .ytChipShapeActive {
+    background-color: var(--gm-green) !important;
+    color: var(--gm-bg0) !important;
+  }
+
+  /* Buttons — Guarantee Readable Contrast */
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--filled,
+  #subscribe-button-shape .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled {
+    background-color: var(--gm-green) !important;
+    color: var(--gm-bg0) !important;
+  }
+
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--filled:hover,
+  #subscribe-button-shape .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled:hover {
+    background-color: var(--gm-green-hover) !important;
+    color: var(--gm-bg0) !important;
+  }
+
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--outline,
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--text {
+    color: var(--gm-green) !important;
+  }
+
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--outline {
+    border-color: rgba(169, 182, 101, 0.45) !important;
+  }
+
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--outline:hover,
+  .yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--text:hover {
+    background-color: rgba(169, 182, 101, 0.16) !important;
+  }
+
+  /* Notification Badge */
+  .yt-spec-icon-badge-shape--type-notification .yt-spec-icon-badge-shape__badge {
+    background-color: var(--gm-green) !important;
+    color: var(--gm-bg0) !important;
+    font-weight: 700 !important;
+  }
+
+  /* Popups, Dropdowns & Dialogs */
+  tp-yt-paper-dialog,
+  ytd-multi-page-menu-renderer,
+  yt-sheet-view-model,
+  .yt-contextual-sheet-layout-wiz {
+    background-color: var(--gm-bg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+  }
+
+  /* Description Box & Comments */
+  ytd-watch-metadata #description.ytd-watch-metadata {
+    background-color: var(--gm-bg1) !important;
+  }
+
+  ytd-watch-metadata #description.ytd-watch-metadata:hover {
+    background-color: var(--gm-bg2) !important;
+  }
+
+  a.yt-core-attributed-string__link--call-to-action-color,
+  yt-formatted-string a.yt-simple-endpoint {
+    color: var(--gm-green) !important;
+  }
+
+  /* Video Player Progress & Controls (Overrides Magenta/Red Gradient) */
+  .ytp-play-progress,
+  .ytp-cairo-refresh-signature-moments .ytp-play-progress,
+  .ytp-scrubber-button,
+  .ytp-swatch-background-color,
+  .ytp-hover-progress-light {
+    background: var(--gm-green) !important;
+    background-color: var(--gm-green) !important;
+  }
+
+  .ytp-menuitem[aria-checked="true"] .ytp-menuitem-toggle-checkbox {
+    background-color: var(--gm-green) !important;
+  }
+
+  .ytp-settings-button.ytp-hd-quality-badge::after,
+  .ytp-settings-button.ytp-4k-quality-badge::after,
+  .ytp-settings-button.ytp-5k-quality-badge::after,
+  .ytp-settings-button.ytp-8k-quality-badge::after,
+  .ytp-live-badge[disabled]::before {
+    background-color: var(--gm-green) !important;
+    color: var(--gm-bg0) !important;
+  }
+
+  /* Watched Progress Bar on Thumbnails */
+  #progress.ytd-thumbnail-overlay-resume-playback-renderer,
+  .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment {
+    background-color: var(--gm-green) !important;
+  }
+
+  /* Keep Player Letterboxing Pure Dark */
+  .html5-video-player {
+    background-color: #000 !important;
+  }
+}
